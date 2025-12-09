@@ -1,0 +1,51 @@
+ریست کردن فایروال و دی اچ سی پی
+/ip dhcp-server lease remove [find]
+
+/ip firewall nat remove [find action=masquerade]
+/ip firewall nat add chain=srcnat action=masquerade
+/ip dns set servers=8.8.8.8,8.8.4.4
+/ip dhcp-server remove [find]
+/ip dhcp-server network remove [find]
+/ip pool remove [find]
+/ip pool add name=dhcp_pool ranges=10.10.10.12-10.10.10.254
+/ip dhcp-server network add address=10.10.10.0/24 gateway=10.10.10.1 dns-server=8.8.8.8,1.1.1.1
+/ip dhcp-server add name=dhcp1 interface=ether1 lease-time=3d address-pool=dhcp_pool disabled=no
+/ip dhcp-server enable [find]
+/system clock set time-zone-name=Asia/Kabul
+/system ntp client set enabled=yes server-dns-names=time.google.com
+/ip dns set allow-remote-requests=no
+
+/tool graphing interface add interface=ether1 
+
+تنظیم کردن نات
+/ip firewall nat add chain=dstnat protocol=tcp dst-port=221 action=dst-nat to-addresses=10.10.10.2 to-ports=80
+
+/ip firewall nat add chain=dstnat protocol=tcp dst-port=221 action=dst-nat to-addresses=192.168.0.1 to-ports=80
+
+/ip firewall nat add chain=dstnat protocol=tcp dst-port=221 action=dst-nat to-addresses=192.168.1.1 to-ports=80
+
+تنظیم کردن وی پی ان
+/interface l2tp-server server set enabled=yes default-profile=default use-ipsec=yes ipsec-secret=mys3cret authentication=mschap2
+/ppp secret add name=12 password=12 service=any profile=default remote-address=10.10.12.20 local-address=10.10.12.10
+
+/interface wireless spectral-history range=5790-5840 number=0
+
+/system resource print
+
+/system reboot
+
+HKBIct2@20new
+
+Filter DNS Server: 192.168.167.7
+
+mimosa pass Jawad0022@@
+
+ping 192.168.211.10
+
+MZR
+H1ndUKUsH-HK6
+
+Jawad0022@@
+
+NV2
+MZR-3qure-C0de
